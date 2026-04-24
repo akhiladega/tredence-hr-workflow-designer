@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-primary: #3B82F6;
+  --color-brand-secondary: #10B981;
+  --color-bg-dark: #0F172A;
+  --color-bg-panel: #1E293B;
+  --color-border-dark: #334155;
+}
+
+body {
+  @apply bg-bg-dark text-slate-200 font-sans antialiased overflow-hidden;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-700 rounded-full hover:bg-slate-600;
+}
+
+/* React Flow Overrides */
+.react-flow__node {
+  @apply !cursor-default;
+}
+
+.react-flow__handle {
+  @apply !w-2.5 !h-2.5 !bg-slate-400 !border-2 !border-slate-900 transition-all hover:!scale-125;
+}
+
+.react-flow__edge-path {
+  @apply !stroke-slate-600 !stroke-2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  @apply !stroke-blue-500 !stroke-[3px];
+}
+
+.react-flow__controls {
+  @apply !bg-bg-panel !border-border-dark !rounded-xl !overflow-hidden !shadow-2xl;
+}
+
+.react-flow__controls-button {
+  @apply !bg-transparent !border-b !border-border-dark !text-slate-400 hover:!bg-slate-800 transition-colors;
+}
+
+.react-flow__minimap {
+  @apply !bg-bg-panel !border-border-dark !rounded-2xl !shadow-2xl overflow-hidden;
+}
+
+.react-flow__attribution {
+  @apply !hidden;
+}
+
+/* Input Styles */
+input, textarea, select {
+  @apply bg-slate-800 border-slate-700 text-slate-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all placeholder:text-slate-500;
+}
+
+/* Animation Utilities */
+.glass {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(10px);
+}
+
